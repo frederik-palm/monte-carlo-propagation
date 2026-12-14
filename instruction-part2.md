@@ -78,8 +78,8 @@ To accomodate scientific reproducibility, your function should take as an argume
 Imagine again a function $f(x,y)$ where $x$ and $y$ are realizations of uncertain variables. Each variable needs a type indication (e.g. is it normal or poisson?) and the parameters needed to specify the distribution. Structure the inputs $f$ needs in a list or dictionary, for example:
 ```python
 inputs = [
-    ("normal", 0.0, 1.0), # X is Normal with mean 0 and sigma 1
-    ("poisson", 1.0), # Y is Poisson with mean 1
+    ("normal", 0.0, 1.0),  # X is Normal with mean 0 and sigma 1
+    ("poisson", 1.0),  # Y is Poisson with mean 1
 ]
 ```
 Your propagation function can then go through `inputs`, recognize the distributions, and generate the random values it needs using NumPy. 
@@ -124,6 +124,7 @@ We can achieve this using the `__init__.py` file which has been empty until now.
 # inside __init__.py
 
 from montecarlo.propagation import propagate
+
 __all__ = ["propagate"]
 ```
 
