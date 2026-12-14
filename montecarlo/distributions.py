@@ -2,7 +2,6 @@ import numpy as np
 
 
 class Distribution:
-
     def samples(
         self,
         rng,
@@ -11,8 +10,7 @@ class Distribution:
         pass
 
 
-class Normal:
-
+class Normal(Distribution):
     def __init__(
         self,
         mean,
@@ -34,7 +32,7 @@ class Normal:
         )
 
 
-class Poisson:
+class Poisson(Distribution):
 
     def __init__(self, lam):
         self.lam = lam
@@ -51,7 +49,7 @@ class Poisson:
         )
 
 
-class Constant:
+class Constant(Distribution):
 
     def __init__(self, value):
         self.value = value
@@ -68,7 +66,7 @@ class Constant:
         )
 
 
-class Empirical:
+class Empirical(Distribution):
 
     def __init__(self, values):
         self.values = values
