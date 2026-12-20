@@ -1,7 +1,8 @@
 from collections.abc import Callable
 
 import numpy as np
-from distributions import Distribution
+
+from montecarlo import Distribution
 
 
 def propagate(
