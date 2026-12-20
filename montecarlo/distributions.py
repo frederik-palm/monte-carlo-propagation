@@ -158,3 +158,43 @@ class Empirical(Distribution):
             self.values,
             size=n_samples,
         )
+
+
+class Uniform(Distribution):
+    """Uniform distribution with a specified lower and upper boundary ."""
+
+    def __init__(
+        self,
+        low: float,
+        high: float,
+    ) -> None:
+        """
+        Initializes a uniform distribution.
+
+        Args:
+            low (float): Lower boundary of the output interval.
+            high (float): Upper boundary of the output interval.
+        """
+        self.low = low
+        self.high = high
+
+    def sample(
+        self,
+        rng: np.random.Generator,
+        n_samples: int,
+    ) -> np.ndarray:
+        """
+        Generate samples from the uniform distribution.
+
+        Args:
+            rng (np.random.Generator): Random number generator used to generate samples.
+            n_samples (int): Number of samples to generate
+
+        Returns:
+            np.ndarray: Array of the uniformly distributed random samples.
+        """
+        return rng.uniform(
+            self.low,
+            self.high,
+            n_samples,
+        )

@@ -8,10 +8,11 @@ from montecarlo.distributions import (
 from montecarlo.propagation import propagate
 
 __all__ = [
-    "propagate",
+    "Constant",
     "Distribution",
+    "Empirical",
     "Normal",
     "Poisson",
-    "Constant",
-    "Empirical",
+    "Uniform",
+    "propagate",
 ]
