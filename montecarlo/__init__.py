@@ -4,6 +4,7 @@ from montecarlo.distributions import (
     Empirical,
     Normal,
     Poisson,
+    Uniform,
 )
 from montecarlo.propagation import propagate
 
