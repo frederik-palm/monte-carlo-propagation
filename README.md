@@ -15,7 +15,7 @@ git clone https://github.com/frederik-palm/monte-carlo-propagation.git
 Navigate to the newly added directory
 
 ```powershell
-cd MandatoryProject
+cd monte-carlo-propagation
 ```
 
 Activate the desired environment, in which the package will be installed
