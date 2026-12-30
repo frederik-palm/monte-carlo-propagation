@@ -30,7 +30,8 @@ Install the package in editable mode
 pip install -e .
 ```
 
-The package is ready to use and can be imported using the standard import statement 
+The package is ready to use and can be imported using the standard import statement
+
 `import montecarlo as <chosen-alias>`
 
 ## Main API
