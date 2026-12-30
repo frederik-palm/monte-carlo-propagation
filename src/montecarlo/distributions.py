@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 import numpy as np
 from numpy.typing import ArrayLike
 
@@ -198,3 +200,31 @@ class Uniform(Distribution):
             self.high,
             n_samples,
         )
+
+
+class Custom(Distribution):
+    """Custom distribution defined by a callable function."""
+
+    def __init__(
+        self, function: Callable[[np.random.Generator, int], np.ndarray]
+    ) -> None:
+        """
+        Initialize a custom distribution.
+
+        Args:
+            function : Callable. Function that takes a random generator and the number of samples, and returns an array of random samples.
+        """
+        self.function = function
+
+    def sample(self, rng: np.random.Generator, n_samples: int) -> np.ndarray:
+        """
+        Generate samples from the Custom distribution.
+
+        Args:
+            rng (np.random.Generator): Random number generator used to generate samples.
+            n_samples (int): Number of samples to generate
+
+        Returns:
+            np.ndarray: Array of the custom distributed random samples.
+        """
+        return np.array([self.function(rng, n_samples)])
