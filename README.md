@@ -76,31 +76,31 @@ def R(velocity: np.ndarray, angle: np.ndarray) -> np.ndarray:
     return (velocity**2 / g) * np.sin(2 * angle)
 
 
-# Define the seed from which the numbers are generated
+# define the seed from which the numbers are generated
 
 rng = np.random.default_rng(42)
 
 
-# Define the input variables
+# define the input variables
 
 inputs = [
-    Normal(mean = 10, sigma = 0.1),                        # statistical model for ´v´
-    Normal(mean = np.deg2rad(35) , sigma = np.deg2rad(1)), # statistical model for ´θ´
+    mc.Normal(mean = 10, sigma = 0.1),                        # statistical model for ´v´
+    mc.Normal(mean = np.deg2rad(35) , sigma = np.deg2rad(1)), # statistical model for ´θ´
 ]
 
 
-# Propagate the uncertainty through the function
+# propagate the uncertainty through the function
 
-results = propagate(rng, inputs, R, n_samples=10000)
+results = mc.propagate(rng, inputs, R, n_samples=10000)
 
 
-# Calculate the mean and standard deviation of results
+# calculate the mean and standard deviation of results
 
 r_mean = np.mean(results)
 r_std = np.std(results)
 
 
-# Plot the output distribution of ranges
+# plot the output distribution of ranges
 
 plt.hist(results, bins=50, color="#2bdb94", edgecolor="#212137")
 plt.axvline(r_mean, color="red", linestyle="--", label= f"Mean: {r_mean:.1f}")
