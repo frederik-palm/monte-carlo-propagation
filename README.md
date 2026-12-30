@@ -53,15 +53,15 @@ The `propagate` function takes a list of Distribution objects as inputs. Each Di
 The user is also free to create new distribution subclasses as long as these inherit from `Distribution` and uses a suitable implementation of the `sample` method.
 
 ## Example
-Suppose we are launching a canon ball from the ground at an angle θ [deg] and speed v [m/s].
-Assuming no air resistance, the range of the canon ball R [m], defined as the horisontal distance it has traveled once it hits the ground again, is given by: 
+Suppose we are launching a canon ball from the ground at an angle $θ [deg]$ and speed $v [m/s]$.
+Assuming no air resistance, the range of the canon ball $R [m]$, defined as the horisontal distance it has traveled once it hits the ground again, is given by: 
 
 $$
 R(v,\theta) = \frac{v^2 \sin(2\theta)}{g}
 $$
 
-Where g = 9.82 m/s<sup>2</sup> is the gravitational acceleration.
-Say that we know the launch angle θ and speed v with some uncertainties and we want to estimate the resulting uncertainty in the range. 
+Where $g = 9.82 m/s^2$ is the gravitational acceleration.
+Say that we know the launch angle $θ$ and speed $v$ with some uncertainties and we want to estimate the resulting uncertainty in the range. 
 This can be achieved in the following way:
 
 ``` Python
