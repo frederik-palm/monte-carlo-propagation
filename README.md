@@ -56,7 +56,9 @@ The user is also free to create new distribution subclasses as long as these inh
 Suppose we are launching a canon ball from the ground at an angle θ [deg] and speed v [m/s].
 Assuming no air resistance, the range of the canon ball R [m], defined as the horisontal distance it has traveled once it hits the ground again, is given by: 
 
-R(v,θ) = v<sup>2</sup> * sin (2θ) / g
+$$
+R(v,\theta) = \frac{v^2 \sin(2\theta)}{g}
+$$
 
 Where g = 9.82 m/s<sup>2</sup> is the gravitational acceleration.
 Say that we know the launch angle θ and speed v with some uncertainties and we want to estimate the resulting uncertainty in the range. 
