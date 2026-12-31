@@ -1,4 +1,4 @@
-from MandatoryProject.src.montecarlo.distributions import (
+from .distributions import (
     Constant,
     Custom,
     Distribution,
@@ -7,7 +7,7 @@ from MandatoryProject.src.montecarlo.distributions import (
     Poisson,
     Uniform,
 )
-from MandatoryProject.src.montecarlo.propagation import propagate
+from .propagation import propagate
 
 __all__ = [
     "Constant",
