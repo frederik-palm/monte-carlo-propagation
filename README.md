@@ -15,7 +15,7 @@ git clone https://github.com/frederik-palm/monte-carlo-propagation.git
 Navigate to the newly added directory
 
 ```powershell
-cd MandatoryProject
+cd monte-carlo-propagation
 ```
 
 Activate the desired environment, in which the package will be installed
@@ -30,7 +30,8 @@ Install the package in editable mode
 pip install -e .
 ```
 
-The package is ready to use and can be imported using the standard import statement 
+The package is ready to use and can be imported using the standard import statement
+
 `import montecarlo as <chosen-alias>`
 
 ## Main API
@@ -53,13 +54,15 @@ The `propagate` function takes a list of Distribution objects as inputs. Each Di
 The user is also free to create new distribution subclasses as long as these inherit from `Distribution` and uses a suitable implementation of the `sample` method.
 
 ## Example
-Suppose we are launching a canon ball from the ground at an angle θ [deg] and speed v [m/s].
-Assuming no air resistance, the range of the canon ball R [m], defined as the horisontal distance it has traveled once it hits the ground again, is given by: 
+Suppose we are launching a canon ball from the ground at an angle $θ [deg]$ and speed $v [m/s]$.
+Assuming no air resistance, the range of the canon ball $R [m]$, defined as the horisontal distance it has traveled once it hits the ground again, is given by: 
 
-R(v,θ) = v<sup>2</sup> * sin (2θ) / g
+$$
+R(v,\theta) = \frac{v^2 \sin(2\theta)}{g}
+$$
 
-Where g = 9.82 m/s<sup>2</sup> is the gravitational acceleration.
-Say that we know the launch angle θ and speed v with some uncertainties and we want to estimate the resulting uncertainty in the range. 
+Where $g = 9.82 m/s^2$ is the gravitational acceleration.
+Say that we know the launch angle $θ$ and speed $v$ with some uncertainties and we want to estimate the resulting uncertainty in the range. 
 This can be achieved in the following way:
 
 ``` Python
@@ -74,31 +77,31 @@ def R(velocity: np.ndarray, angle: np.ndarray) -> np.ndarray:
     return (velocity**2 / g) * np.sin(2 * angle)
 
 
-# Define the seed from which the numbers are generated
+# define the seed from which the numbers are generated
 
 rng = np.random.default_rng(42)
 
 
-# Define the input variables
+# define the input variables
 
 inputs = [
-    Normal(mean = 10, sigma = 0.1),                        # statistical model for ´v´
-    Normal(mean = np.deg2rad(35) , sigma = np.deg2rad(1)), # statistical model for ´θ´
+    mc.Normal(mean = 10, sigma = 0.1),                        # statistical model for ´v´
+    mc.Normal(mean = np.deg2rad(35) , sigma = np.deg2rad(1)), # statistical model for ´θ´
 ]
 
 
-# Propagate the uncertainty through the function
+# propagate the uncertainty through the function
 
-results = propagate(rng, inputs, R, n_samples=10000)
+results = mc.propagate(rng, inputs, R, n_samples=10000)
 
 
-# Calculate the mean and standard deviation of results
+# calculate the mean and standard deviation of results
 
 r_mean = np.mean(results)
 r_std = np.std(results)
 
 
-# Plot the output distribution of ranges
+# plot the output distribution of ranges
 
 plt.hist(results, bins=50, color="#2bdb94", edgecolor="#212137")
 plt.axvline(r_mean, color="red", linestyle="--", label= f"Mean: {r_mean:.1f}")
